@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register My Battery</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <!-- =========================
+         NAVIGATION
+         ========================= -->
+
+    <nav class="register-navbar">
+
+        <a href="/user" class="register-nav-brand">
+            EV Battery Management
+        </a>
+
+        <div class="register-nav-links">
+            <a href="/">Home</a>
+            <a href="/user">Dashboard</a>
+            <a href="/user/batteries">My Batteries</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main class="register-content">
+
+        <!-- Page heading -->
+
+        <div class="register-page-header">
+
+            <h1>Register My Battery</h1>
+
+            <p>
+                Enter your battery's serial number to check whether
+                it is already registered in the system.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             MESSAGE
+             ========================= -->
+
+        {% if message %}
+
+        <div class="register-message">
+            {{ message }}
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             SEARCH BATTERY
+             ========================= -->
+
+        {% if not battery %}
+
+        <div class="register-search-card">
+
+            <h2>Find Your Battery</h2>
+
+            <p class="register-search-description">
+                Enter the serial number printed on your EV battery.
+                The system will check whether the battery already
+                exists in the inventory.
+            </p>
+
+
+            <form method="POST"
+                  class="register-battery-search-form">
+
+                <div class="register-form-group">
+
+                    <label for="serial_number">
+                        Battery Serial Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="serial_number"
+                        name="serial_number"
+                        placeholder="Enter serial number"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="register-primary-button">
+
+                    Search Battery
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             BATTERY FOUND
+             ========================= -->
+
+        {% if battery %}
+
+        <div class="register-battery-card">
+
+            <div class="register-battery-header">
+
+                <div>
+
+                    <h2>Battery Found</h2>
+
+                    <p>
+                        The following battery was found in the system.
+                    </p>
+
+                </div>
+
+                <span class="register-status">
+                    {{ battery.status }}
+                </span>
+
+            </div>
+
+
+            <!-- Battery information -->
+
+            <div class="register-info-grid">
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Serial Number
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.serial_number }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Manufacturer
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.manufacturer }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Model
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.model_name }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Chemistry
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.chemistry }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Initial Capacity
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.initial_capacity_kwh }} kWh
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Current SOC
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.current_soc }}%
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Current SOH
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.current_soh }}%
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Cycle Count
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.cycle_count }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Manufacturing Date
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.manufacturing_date }}
+                    </span>
+
+                </div>
+
+
+                <div class="register-info-box">
+
+                    <span class="register-info-label">
+                        Nominal Voltage
+                    </span>
+
+                    <span class="register-info-value">
+                        {{ battery.nominal_voltage }} V
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 CONFIRM REGISTRATION
+                 ========================= -->
+
+            {% if can_register %}
+
+            <div class="register-confirmation">
+
+                <h3>
+                    Register This Battery?
+                </h3>
+
+                <p>
+                    This battery is available and does not currently
+                    have an owner. Would you like to register it
+                    to your account?
+                </p>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="confirm"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="battery_id"
+                        value="{{ battery.battery_id }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="register-confirm-button">
+
+                        Confirm Registration
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             BACK LINK
+             ========================= -->
+
+        <div class="register-back">
+
+            <a href="/user">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

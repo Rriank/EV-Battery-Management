@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EV Battery Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="role-page">
+
+    <div class="role-card">
+
+        <div class="role-icon">⚡</div>
+
+        <h1>EV Battery Management System</h1>
+
+        <p>
+            Select how you want to access the system
+        </p>
+
+        <div class="role-options">
+
+            <a href="/admin/login" class="role-option">
+
+                <div class="role-option-icon">🛠️</div>
+
+                <strong>Admin Login</strong>
+
+                <span>
+                    Manage battery inventory and system data
+                </span>
+
+            </a>
+
+
+            <a href="/login" class="role-option">
+
+                <div class="role-option-icon">👤</div>
+
+                <strong>User Login</strong>
+
+                <span>
+                    View and manage your registered batteries
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

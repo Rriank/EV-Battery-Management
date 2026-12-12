@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="top-nav">
+
+    <a href="/" class="logo">
+        ⚡ EV Battery Manager
+    </a>
+
+    <div class="nav-menu">
+
+        <a href="/user"
+           class="active">
+            Dashboard
+        </a>
+
+        <a href="/user/batteries">
+            My Batteries
+        </a>
+
+        <a href="/user/batteries/register">
+            Register Battery
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="main-container">
+
+
+    <section class="page-header">
+
+        <p class="eyebrow">
+            OWNER PORTAL
+        </p>
+
+        <h1>
+            Welcome back
+        </h1>
+
+        <p class="subtitle">
+            Monitor the health of your registered EV batteries.
+        </p>
+
+    </section>
+
+
+    <section class="stats-grid"
+             style="grid-template-columns: repeat(2, 1fr); max-width: 650px; margin-left: auto; margin-right: auto;">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    MY BATTERIES
+                </span>
+
+                <span class="stat-icon">
+                    🔋
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ stats.total_batteries or 0 }}
+            </div>
+
+            <p class="stat-description">
+                Currently registered
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    AVERAGE SOH
+                </span>
+
+                <span class="stat-icon">
+                    ♥
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ "%.2f"|format(stats.average_soh or 0) }}%
+            </div>
+
+            <div class="health-bar">
+
+                <div class="health-fill"
+                     style="width: {{ stats.average_soh or 0 }}%;">
+                </div>
+
+            </div>
+
+            <p class="stat-description">
+                Overall battery health
+            </p>
+
+        </div>
+
+
+    </section>
+    <h2>Battery Analytics</h2>
+
+<div class="graph-container">
+
+    <div class="graph-card">
+        <h3>Battery State of Health</h3>
+
+        <img
+            src="{{ url_for('static', filename='graphs/user_soh.png') }}"
+            alt="Battery SOH">
+    </div>
+
+
+    <div class="graph-card">
+        <h3>Battery State of Charge</h3>
+
+        <img
+            src="{{ url_for('static', filename='graphs/user_soc.png') }}"
+            alt="Battery SOC">
+    </div>
+
+</div>
+
+
+    <section class="dashboard-panel"
+             style="max-width: 800px; margin: auto;">
+
+        <div class="panel-heading">
+
+            <p class="eyebrow">
+                BATTERY MANAGEMENT
+            </p>
+
+            <h2>
+                Quick Actions
+            </h2>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <a href="/user/batteries"
+               class="action-card">
+
+                <div class="action-icon">
+                    🔋
+                </div>
+
+                <div class="action-content">
+
+                    <h3>
+                        View My Batteries
+                    </h3>
+
+                    <p>
+                        View battery health,
+                        status and details.
+                    </p>
+
+                </div>
+
+                <span class="action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <a href="/user/batteries/register"
+               class="action-card">
+
+                <div class="action-icon">
+                    ＋
+                </div>
+
+                <div class="action-content">
+
+                    <h3>
+                        Register Battery
+                    </h3>
+
+                    <p>
+                        Register an existing battery
+                        using its serial number.
+                    </p>
+
+                </div>
+
+                <span class="action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

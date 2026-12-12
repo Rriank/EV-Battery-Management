@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Health Record</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Add Battery Health Record</h1>
+
+<a href="/batteries/{{ battery_id }}">← Back to Battery</a>
+
+<br><br>
+
+<form method="POST">
+
+    <label>Recorded At:</label>
+    <input type="datetime-local"
+           name="recorded_at"
+           required>
+
+    <br><br>
+
+    <label>SOC (%):</label>
+    <input type="number"
+           name="soc"
+           step="0.01"
+           min="0"
+           max="100"
+           required>
+
+    <br><br>
+
+    <label>SOH (%):</label>
+    <input type="number"
+           name="soh"
+           step="0.01"
+           min="0"
+           max="100"
+           required>
+
+    <br><br>
+
+    <label>Temperature:</label>
+    <input type="number"
+           name="temperature"
+           step="0.01"
+           required>
+
+    <br><br>
+
+    <label>Voltage:</label>
+    <input type="number"
+           name="voltage"
+           step="0.01"
+           required>
+
+    <br><br>
+
+    <label>Current:</label>
+    <input type="number"
+           name="current"
+           step="0.01">
+
+    <br><br>
+
+    <label>Cycle Count:</label>
+    <input type="number"
+           name="cycle_count"
+           min="0"
+           required>
+
+    <br><br>
+
+    <label>Capacity (kWh):</label>
+    <input type="number"
+           name="capacity_kwh"
+           step="0.01"
+           min="0"
+           required>
+
+    <br><br>
+
+    <button type="submit">Add Health Record</button>
+
+</form>
+
+</body>
+
+</html>

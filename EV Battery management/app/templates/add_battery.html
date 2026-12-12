@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Battery</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="top-nav">
+
+    <a href="/" class="logo">
+        ⚡ EV Battery Manager
+    </a>
+
+    <div class="nav-menu">
+
+        <a href="/admin">
+            Dashboard
+        </a>
+
+        <a href="/batteries">
+            Inventory
+        </a>
+
+        <a href="/batteries/add"
+           class="active">
+            Add Battery
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="main-container">
+
+
+    <section class="page-header">
+
+        <p class="eyebrow">
+            INVENTORY MANAGEMENT
+        </p>
+
+        <h1>
+            Add New Battery
+        </h1>
+
+        <p class="subtitle">
+            Add a newly manufactured battery to the inventory.
+        </p>
+
+    </section>
+
+
+    <div class="form-card">
+
+        <form method="POST">
+
+
+            <div class="form-group">
+
+                <label>
+                    Battery Model
+                </label>
+
+                <select name="model_id" required>
+
+                    <option value="">
+                        Select Battery Model
+                    </option>
+
+                    {% for model in models %}
+
+                    <option value="{{ model.model_id }}">
+
+                        {{ model.model_name }}
+                        -
+                        {{ model.manufacturer }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Serial Number
+                </label>
+
+                <input
+                    type="text"
+                    name="serial_number"
+                    placeholder="e.g. EVB20260001"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Manufacturing Date
+                </label>
+
+                <input
+                    type="date"
+                    name="manufacturing_date"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Initial Capacity (kWh)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="initial_capacity"
+                    placeholder="e.g. 60"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Current SOC (%)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    name="current_soc"
+                    value="0"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Current SOH (%)
+                </label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    name="current_soh"
+                    value="100"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Cycle Count
+                </label>
+
+                <input
+                    type="number"
+                    min="0"
+                    name="cycle_count"
+                    value="0"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Battery Status
+                </label>
+
+                <select name="status" required>
+
+                    <option value="MANUFACTURED">
+                        Manufactured
+                    </option>
+
+                    <option value="ACTIVE">
+                        Active
+                    </option>
+
+                    <option value="UNDER_SERVICE">
+                        Under Service
+                    </option>
+
+                    <option value="NEEDS_REPLACEMENT">
+                        Needs Replacement
+                    </option>
+
+                    <option value="RETIRED">
+                        Retired
+                    </option>
+
+                    <option value="SECOND_LIFE">
+                        Second Life
+                    </option>
+
+                    <option value="RECYCLED">
+                        Recycled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="/batteries"
+                   class="secondary-button">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="primary-button">
+                    Add Battery
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</main>
+
+</body>
+</html>

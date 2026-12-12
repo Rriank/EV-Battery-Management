@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🛠️</div>
+
+        <h1>Admin Login</h1>
+
+        <p class="auth-subtitle">
+            Access the battery management system.
+        </p>
+
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Admin Email</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required>
+
+            </div>
+
+
+            <button type="submit"
+                    class="auth-button">
+                Admin Login
+            </button>
+
+        </form>
+
+
+        <a href="/forgot-password"
+           class="forgot-password">
+            Forgot Password?
+        </a>
+
+
+        <div class="auth-footer">
+
+            <p>
+                New admin?
+                <a href="/admin/register">
+                    Create Admin Account
+                </a>
+            </p>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

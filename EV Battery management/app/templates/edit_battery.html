@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Battery</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+
+<nav class="top-nav">
+
+    <a href="/" class="logo">
+        ⚡ EV Battery Manager
+    </a>
+
+    <div class="nav-menu">
+
+        <a href="/admin">
+            Dashboard
+        </a>
+
+        <a href="/batteries" class="active">
+            Inventory
+        </a>
+
+        <a href="/batteries/add">
+            Add Battery
+        </a>
+
+        <a href="/admin/battery-requests">
+            Battery Requests
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="main-container">
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <p class="eyebrow">
+            BATTERY MANAGEMENT
+        </p>
+
+        <h1>
+            Edit Battery
+        </h1>
+
+        <p class="subtitle">
+            Update battery information and current operating status.
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         EDIT FORM
+         ================================================= -->
+
+    <section class="dashboard-panel">
+
+
+        <div class="panel-heading">
+
+            <p class="eyebrow">
+                BATTERY INFORMATION
+            </p>
+
+            <h2>
+                Update Battery
+            </h2>
+
+            <p class="section-description">
+                Modify the current battery information below.
+            </p>
+
+        </div>
+
+
+        <form method="POST"
+              class="edit-battery-form">
+
+
+            <!-- SERIAL NUMBER -->
+
+            <div class="edit-form-group">
+
+                <label>
+                    Serial Number
+                </label>
+
+                <input
+                    type="text"
+                    value="{{ battery.serial_number }}"
+                    readonly>
+
+                <small>
+                    Serial number cannot be changed.
+                </small>
+
+            </div>
+
+
+            <!-- FORM GRID -->
+
+            <div class="edit-form-grid">
+
+
+                <!-- MANUFACTURING DATE -->
+
+                <div class="edit-form-group">
+
+                    <label for="manufacturing_date">
+                        Manufacturing Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="manufacturing_date"
+                        name="manufacturing_date"
+                        value="{{ battery.manufacturing_date }}"
+                        required>
+
+                </div>
+
+
+                <!-- INITIAL CAPACITY -->
+
+                <div class="edit-form-group">
+
+                    <label for="initial_capacity">
+                        Initial Capacity (kWh)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="initial_capacity"
+                        name="initial_capacity"
+                        step="0.01"
+                        min="0.01"
+                        value="{{ battery.initial_capacity_kwh }}"
+                        required>
+
+                </div>
+
+
+                <!-- CURRENT SOC -->
+
+                <div class="edit-form-group">
+
+                    <label for="current_soc">
+                        Current SOC (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="current_soc"
+                        name="current_soc"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        value="{{ battery.current_soc }}"
+                        required>
+
+                </div>
+
+
+                <!-- CURRENT SOH -->
+
+                <div class="edit-form-group">
+
+                    <label for="current_soh">
+                        Current SOH (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="current_soh"
+                        name="current_soh"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        value="{{ battery.current_soh }}"
+                        required>
+
+                </div>
+
+
+                <!-- CYCLE COUNT -->
+
+                <div class="edit-form-group">
+
+                    <label for="cycle_count">
+                        Cycle Count
+                    </label>
+
+                    <input
+                        type="number"
+                        id="cycle_count"
+                        name="cycle_count"
+                        min="0"
+                        value="{{ battery.cycle_count }}"
+                        required>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="edit-form-group">
+
+                    <label for="status">
+                        Battery Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                        required>
+
+                        <option value="MANUFACTURED"
+                            {% if battery.status == "MANUFACTURED" %}selected{% endif %}>
+                            Manufactured
+                        </option>
+
+                        <option value="ACTIVE"
+                            {% if battery.status == "ACTIVE" %}selected{% endif %}>
+                            Active
+                        </option>
+
+                        <option value="UNDER_SERVICE"
+                            {% if battery.status == "UNDER_SERVICE" %}selected{% endif %}>
+                            Under Service
+                        </option>
+
+                        <option value="NEEDS_REPLACEMENT"
+                            {% if battery.status == "NEEDS_REPLACEMENT" %}selected{% endif %}>
+                            Needs Replacement
+                        </option>
+
+                        <option value="RETIRED"
+                            {% if battery.status == "RETIRED" %}selected{% endif %}>
+                            Retired
+                        </option>
+
+                        <option value="SECOND_LIFE"
+                            {% if battery.status == "SECOND_LIFE" %}selected{% endif %}>
+                            Second Life
+                        </option>
+
+                        <option value="RECYCLED"
+                            {% if battery.status == "RECYCLED" %}selected{% endif %}>
+                            Recycled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM ACTIONS
+                 ================================================= -->
+
+            <div class="edit-form-actions">
+
+                <a href="/batteries"
+                   class="edit-cancel-button">
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="edit-save-button">
+                    Save Changes
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

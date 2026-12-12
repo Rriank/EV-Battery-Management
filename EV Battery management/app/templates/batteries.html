@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Battery Inventory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="top-nav">
+
+    <a href="/" class="logo">
+        ⚡ EV Battery Manager
+    </a>
+
+    <div class="nav-menu">
+
+        {% if is_user %}
+
+            <a href="/user">
+                Dashboard
+            </a>
+
+            <a href="/user/batteries"
+               class="active">
+                My Batteries
+            </a>
+
+            <a href="/user/batteries/register">
+                Register Battery
+            </a>
+
+        {% else %}
+
+            <a href="/admin">
+                Dashboard
+            </a>
+
+            <a href="/batteries"
+               class="active">
+                Inventory
+            </a>
+
+            <a href="/batteries/add">
+                Add Battery
+            </a>
+
+        {% endif %}
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="main-container">
+
+
+    <section class="page-header">
+
+        <p class="eyebrow">
+            {% if is_user %}
+                MY BATTERIES
+            {% else %}
+                INVENTORY
+            {% endif %}
+        </p>
+
+        <h1>
+            {% if is_user %}
+                My Batteries
+            {% else %}
+                Battery Inventory
+            {% endif %}
+        </h1>
+
+        <p class="subtitle">
+            View battery information, health and current status.
+        </p>
+
+    </section>
+
+
+    {% if batteries %}
+    <div class="filter-container">
+    <form method="GET" action="/batteries">
+        <label for="status">Filter by Status:</label>
+
+        <select name="status" id="status" onchange="this.form.submit()">
+            <option value="ALL" {% if selected_status == "ALL" %}selected{% endif %}>
+                All Batteries
+            </option>
+
+            <option value="ACTIVE" {% if selected_status == "ACTIVE" %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="NEEDS_REPLACEMENT" {% if selected_status == "NEEDS_REPLACEMENT" %}selected{% endif %}>
+                Needs Replacement
+            </option>
+
+            <option value="UNDER_SERVICE" {% if selected_status == "UNDER_SERVICE" %}selected{% endif %}>
+                Under Service
+            </option>
+
+            <option value="MANUFACTURED" {% if selected_status == "MANUFACTURED" %}selected{% endif %}>
+                Manufactured
+            </option>
+
+            <option value="RETIRED" {% if selected_status == "RETIRED" %}selected{% endif %}>
+                Retired
+            </option>
+
+            <option value="SECOND_LIFE" {% if selected_status == "SECOND_LIFE" %}selected{% endif %}>
+                Second Life
+            </option>
+
+            <option value="RECYCLED" {% if selected_status == "RECYCLED" %}selected{% endif %}>
+                Recycled
+            </option>
+        </select>
+    </form>
+</div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Serial Number</th>
+
+                    <th>Model</th>
+
+                    <th>Manufacturer</th>
+
+                    <th>Chemistry</th>
+
+                    <th>Capacity</th>
+
+                    <th>SOC</th>
+
+                    <th>SOH</th>
+
+                    <th>Cycles</th>
+
+                    <th>Status</th>
+
+                    {% if not is_user %}
+                        <th>Actions</th>
+                    {% endif %}
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for battery in batteries %}
+
+                <tr>
+
+                    <td>
+
+                        {% if is_user %}
+
+                            <a href="/user/batteries/{{ battery.battery_id }}">
+                                {{ battery.serial_number }}
+                            </a>
+
+                        {% else %}
+
+                            <a href="/batteries/{{ battery.battery_id }}">
+                                {{ battery.serial_number }}
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        {{ battery.model_name }}
+                    </td>
+
+
+                    <td>
+                        {{ battery.manufacturer }}
+                    </td>
+
+
+                    <td>
+                        {{ battery.chemistry }}
+                    </td>
+
+
+                    <td>
+                        {{ battery.initial_capacity_kwh }} kWh
+                    </td>
+
+
+                    <td>
+                        {{ battery.current_soc }}%
+                    </td>
+
+
+                    <td>
+                        {{ battery.current_soh }}%
+                    </td>
+
+
+                    <td>
+                        {{ battery.cycle_count }}
+                    </td>
+
+
+                    <td>
+
+                        {% if battery.status == "ACTIVE" %}
+
+                            <span class="status status-active">
+                                ● ACTIVE
+                            </span>
+
+                        {% elif battery.status == "NEEDS_REPLACEMENT" %}
+
+                            <span class="status status-danger">
+                                ● REPLACEMENT
+                            </span>
+
+                        {% elif battery.status == "UNDER_SERVICE" %}
+
+                            <span class="status status-service">
+                                ● SERVICE
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-warning">
+                                ● {{ battery.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    {% if not is_user %}
+
+                    <td>
+
+                        <a href="/batteries/{{ battery.battery_id }}/edit">
+                            Edit
+                        </a>
+
+                        &nbsp; | &nbsp;
+
+                        <a href="/batteries/{{ battery.battery_id }}/delete"
+                           onclick="return confirm('Are you sure you want to delete this battery?');">
+                            Delete
+                        </a>
+
+                    </td>
+
+                    {% endif %}
+
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-state">
+
+        <div class="empty-state-icon">
+            🔋
+        </div>
+
+        <h3>
+            No batteries found
+        </h3>
+
+        <p>
+            There are currently no batteries to display.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+</main>
+
+</body>
+</html>

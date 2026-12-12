@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="top-nav">
+
+    <a href="/" class="logo">
+        ⚡ EV Battery Manager
+    </a>
+
+    <div class="nav-menu">
+
+        <a href="/admin" class="active">
+            Dashboard
+        </a>
+
+        <a href="/batteries">
+            Inventory
+        </a>
+
+        <a href="/batteries/add">
+            Add Battery
+        </a>
+        <a href="/admin/battery-requests" class="battery-request-link">
+    Battery Registration Requests
+</a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="main-container">
+
+
+    <section class="page-header">
+
+        <p class="eyebrow">
+            SYSTEM OVERVIEW
+        </p>
+
+        <h1>
+            Admin Dashboard
+        </h1>
+
+        <p class="subtitle">
+            Monitor and manage your EV battery inventory.
+        </p>
+
+    </section>
+
+
+    <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    TOTAL BATTERIES
+                </span>
+
+                <span class="stat-icon">
+                    🔋
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ stats.total_batteries or 0 }}
+            </div>
+
+            <p class="stat-description">
+                Batteries in inventory
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    ACTIVE
+                </span>
+
+                <span class="stat-icon">
+                    ✓
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ stats.active_batteries or 0 }}
+            </div>
+
+            <p class="stat-description">
+                Currently operational
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    ATTENTION
+                </span>
+
+                <span class="stat-icon">
+                    ⚠
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ stats.replacement_batteries or 0 }}
+            </div>
+
+            <p class="stat-description">
+                Need replacement
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    AVERAGE SOH
+                </span>
+
+                <span class="stat-icon">
+                    ◉
+                </span>
+
+            </div>
+
+            <div class="stat-number">
+                {{ "%.2f"|format(stats.average_soh or 0) }}%
+            </div>
+
+            <div class="health-bar">
+
+                <div class="health-fill"
+                     style="width: {{ stats.average_soh or 0 }}%;">
+                </div>
+
+            </div>
+
+            <p class="stat-description">
+                Overall battery health
+            </p>
+
+        </div>
+
+
+    </section>
+     <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <p class="eyebrow">
+                BATTERY ANALYTICS
+            </p>
+
+            <h2>
+                Battery Analytics
+            </h2>
+
+            <p class="section-description">
+                Graphical overview of battery status and health.
+            </p>
+
+        </div>
+
+
+        <div class="graph-container">
+
+            <div class="graph-card">
+
+                <h3>
+                    Battery Status Distribution
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='graphs/admin_status.png') }}"
+                    alt="Battery Status Distribution">
+
+            </div>
+
+
+            <div class="graph-card">
+
+                <h3>
+                    Battery SOH Distribution
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='graphs/admin_soh.png') }}"
+                    alt="Battery SOH Distribution">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <p class="eyebrow">
+                QUICK ACTIONS
+            </p>
+
+            <h2>
+                Inventory Management
+            </h2>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <a href="/batteries"
+               class="action-card">
+
+                <div class="action-icon">
+                    📦
+                </div>
+
+                <div class="action-content">
+
+                    <h3>
+                        Battery Inventory
+                    </h3>
+
+                    <p>
+                        View and manage all batteries
+                        in the system.
+                    </p>
+
+                </div>
+
+                <span class="action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+            <a href="/batteries/add"
+               class="action-card">
+
+                <div class="action-icon">
+                    ＋
+                </div>
+
+                <div class="action-content">
+
+                    <h3>
+                        Add New Battery
+                    </h3>
+
+                    <p>
+                        Add a newly manufactured battery
+                        to the inventory.
+                    </p>
+
+                </div>
+
+                <span class="action-arrow">
+                    →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

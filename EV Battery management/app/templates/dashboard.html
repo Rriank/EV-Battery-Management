@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EV Battery Management</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<nav>
+    <a href="/">Dashboard</a> |
+    <a href="/batteries">Batteries</a> |
+    <a href="/batteries/add">Add Battery</a>
+</nav>
+
+<hr>
+
+    <h1>EV Battery Management System</h1>
+
+    <h2>Battery Dashboard</h2>
+
+    <p>Total Batteries: {{ stats.total_batteries }}</p>
+
+    <p>Active Batteries: {{ stats.active_batteries }}</p>
+
+    <p>Needs Replacement: {{ stats.replacement_batteries }}</p>
+
+    <p>Average SOH: {{ "%.2f"|format(stats.average_soh or 0) }}%</p>
+<br>
+
+<a href="/batteries">
+    <button>View All Batteries</button>
+</a>
+
+<a href="/batteries/add">
+    <button>Add New Battery</button>
+</a>
+
+</body>
+</html>

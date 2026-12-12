@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Battery Registration Requests</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Battery Registration Requests</h1>
+
+{% if requests %}
+
+<table border="1">
+
+    <tr>
+        <th>Request ID</th>
+        <th>User</th>
+        <th>Email</th>
+        <th>Serial Number</th>
+        <th>Request Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for req in requests %}
+
+    <tr>
+
+        <td>{{ req.request_id }}</td>
+
+        <td>{{ req.user_name }}</td>
+
+        <td>{{ req.email }}</td>
+
+        <td>{{ req.serial_number }}</td>
+
+        <td>{{ req.request_date }}</td>
+
+        <td>{{ req.status }}</td>
+
+        <td>
+
+            {% if req.status == "PENDING" %}
+
+            <a href="/admin/battery-requests/{{ req.request_id }}/approve">
+                Approve
+            </a>
+
+            |
+
+            <a href="/admin/battery-requests/{{ req.request_id }}/reject">
+                Reject
+            </a>
+
+            {% else %}
+
+            Completed
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No battery registration requests found.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/admin">
+    ← Back to Admin Dashboard
+</a>
+
+</body>
+
+</html>
